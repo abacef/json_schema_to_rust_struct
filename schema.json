@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "User": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "password": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        }
+      },
+      "required": ["username", "email", "password"]
+    },
+
+    "CreateUserRequest": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/definitions/User"
+        }
+      },
+      "required": ["user"]
+    },
+
+    "ListUsernamesResponse": {
+      "type": "object",
+      "properties": {
+        "usernames": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 30
+          }
+        }
+      },
+      "required": ["usernames"]
+    },
+
+    "ListUserRequest": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        }
+      },
+      "required": ["username"]
+    },
+
+    "ListUserResponse": {
+      "type": "object",
+      "properties": {
+        "user": {
+          "$ref": "#/definitions/User"
+        }
+      },
+      "required": ["user"]
+    }
+  }
+}

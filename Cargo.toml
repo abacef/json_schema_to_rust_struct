@@ -1,0 +1,15 @@
+[package]
+name = "api_models"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+api_models_generator = {path = "./api_models_generator"}
+serde = { version = "1.0", features = ["derive"] }
+validator = { version = "0.18", features = ["derive"] }
+rust_decimal = { version = "1.37", features = ["db-tokio-postgres", "db-postgres", "serde", "serde-with-arbitrary-precision"] }
+r-lombok-macros = "0.0"
+email_address = "0.2"
+
+serde_json = "1.0"
+
